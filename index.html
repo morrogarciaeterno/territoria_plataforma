@@ -2968,4 +2968,4 @@ window.openTerritoriaHeatZoom=async function(lat0, lon0, info={}){
     }
   });
 })();
-</script><script id="tc-fit-js">(function(){var body=document.body;var cover=document.getElementById('tcFit');var button=document.getElementById('tcEnterBtn');if(!body||!cover||!button)return;body.classList.add('tcFitLocked');button.addEventListener('click',function(){body.classList.remove('tcFitLocked');cover.style.display='none';window.scrollTo(0,0);});})();</script></body></html>
+</script><script id="tc-fit-js">(function(){var body=document.body;var cover=document.getElementById('tcFit');var button=document.getElementById('tcEnterBtn');var accessKey='territoriaIngresoRealizado';if(!body||!cover||!button)return;var alreadyEntered=false;try{alreadyEntered=localStorage.getItem(accessKey)==='1';}catch(e){}if(alreadyEntered){body.classList.remove('tcFitLocked');cover.style.display='none';return;}body.classList.add('tcFitLocked');button.addEventListener('click',function(){try{localStorage.setItem(accessKey,'1');}catch(e){}body.classList.remove('tcFitLocked');cover.style.display='none';window.scrollTo(0,0);});})();</script></body></html>
