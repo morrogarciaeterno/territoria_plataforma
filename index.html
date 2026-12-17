@@ -3020,22 +3020,33 @@ window.openTerritoriaHeatZoom=async function(lat0, lon0, info={}){
 <div id="tvVillaOverlay" role="dialog" aria-modal="true" aria-label="Mapa de estación Villamarini">
  <div id="tvVillaBox">
   <div id="tvVillaHeader"><strong>🌦️ Estación Meteorológica Villamarini · By Territoria</strong><button type="button" id="tvVillaClose">✕ Cerrar</button></div>
-  <div id="tvVillaActions"><button type="button" id="tvVillaGPS">📍 Mi GPS</button><button type="button" id="tvVillaFix">📌 Fijar estación aquí</button><span id="tvVillaStatus">Ubicá la estación desde el lugar donde está instalada.</span></div>
+  <div id="tvVillaActions"><button type="button" id="tvVillaAddress">📍 Buscar Falucho 567</button><button type="button" id="tvVillaFix">📌 Confirmar punto del mapa</button><span id="tvVillaStatus">Dirección de referencia: Falucho 567, Godoy Cruz, Mendoza.</span></div>
   <div id="tvVillaMap"></div>
-  <div id="tvVillaInfo">Tocá el marcador para consultar las estadísticas. La ubicación se guarda solo en este navegador.</div>
+  <div id="tvVillaInfo">Tocá el marcador para consultar estadísticas. Si la búsqueda no encuentra el número exacto, tocá el punto correcto en el mapa y confirmalo.</div>
  </div>
  <div id="tvVillaDetails"><header><strong>🌦️ Estaciones Meteorológicas · VillaMarini</strong><button type="button" id="tvVillaDetailsClose">✕ Cerrar</button></header><iframe id="tvVillaFrame" title="Estadísticas de Estación Villamarini" loading="lazy"></iframe></div>
 </div>
 <script>
 (function(){
  const $=id=>document.getElementById(id),URL='https://estacionvillamarini.elexpreso17.workers.dev/';
- let map,marker,position=null,me=null;
+ let map,marker,position=null,candidate=null;
  const status=t=>$('tvVillaStatus').textContent=t;
  function details(){ $('tvVillaOverlay').classList.add('tv-show');$('tvVillaDetails').classList.add('tv-show');$('tvVillaFrame').src=URL; }
- function pin(lat,lng){position=[lat,lng];if(marker)marker.setLatLng(position);else marker=L.marker(position).addTo(map).bindPopup('<b>🌡️ Estación Villamarini</b><br>Toque el marcador para abrir estadísticas.');marker.off('click');marker.on('click',details);map.setView(position,14);status('Estación ubicada en '+lat.toFixed(5)+', '+lng.toFixed(5));}
- async function open(){ $('tvVillaOverlay').classList.add('tv-show');try{if(typeof loadLeaflet==='function')await loadLeaflet();else if(!window.L)throw Error('Leaflet no disponible');if(!map){map=L.map('tvVillaMap',{zoomControl:true}).setView([-32.9,-68.85],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);const saved=JSON.parse(localStorage.getItem('territoriaVillaPosition')||'null');if(Array.isArray(saved)&&saved.length===2&&saved.every(Number.isFinite))pin(saved[0],saved[1]);}setTimeout(()=>map.invalidateSize(),150);}catch(e){status('No se pudo cargar el mapa: '+e.message);}}
- function gps(){if(!navigator.geolocation){status('GPS no disponible');return;}status('Solicitando ubicación GPS...');navigator.geolocation.getCurrentPosition(p=>{const coords=[p.coords.latitude,p.coords.longitude];me=coords;if(!map)return;L.circleMarker(coords,{radius:8,color:'#6ad7ff',fillOpacity:.8}).addTo(map).bindPopup('Tu ubicación actual');map.setView(coords,15);status('GPS localizado. Tocá Fijar estación aquí solo si estás junto al sensor.');},e=>status('No se pudo obtener GPS: '+e.message),{enableHighAccuracy:true,timeout:15000});}
- $('tvVillaLaunch').addEventListener('click',e=>{e.stopPropagation();open();});$('tvVillaCard').addEventListener('click',details);$('tvVillaCard').addEventListener('keydown',e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();details();}});$('tvVillaClose').addEventListener('click',()=>{$('tvVillaOverlay').classList.remove('tv-show');$('tvVillaDetails').classList.remove('tv-show');$('tvVillaFrame').src='about:blank';});$('tvVillaDetailsClose').addEventListener('click',()=>{$('tvVillaDetails').classList.remove('tv-show');$('tvVillaFrame').src='about:blank';});$('tvVillaGPS').addEventListener('click',gps);$('tvVillaFix').addEventListener('click',()=>{if(!me){status('Primero pulsá Mi GPS estando en la estación.');return;}pin(me[0],me[1]);localStorage.setItem('territoriaVillaPosition',JSON.stringify(me));});
+ function pin(lat,lng,confirmed=false){position=[lat,lng];if(marker)marker.setLatLng(position);else marker=L.marker(position).addTo(map).bindPopup('<b>🌡️ Estación Villamarini</b><br>Consultar estadísticas');marker.off('click');marker.on('click',details);map.setView(position,17);status((confirmed?'Estación fijada':'Ubicación sugerida')+' · '+lat.toFixed(5)+', '+lng.toFixed(5));}
+ async function locateAddress(){
+  if(!map)return;
+  status('Buscando Falucho 567, Godoy Cruz...');
+  try{
+   const q=new URLSearchParams({q:'Falucho 567, Godoy Cruz, Mendoza, Argentina',format:'jsonv2',limit:'3',addressdetails:'1',countrycodes:'ar'});
+   const r=await fetch('https://nominatim.openstreetmap.org/search?'+q.toString());if(!r.ok)throw Error('Servicio de direcciones no disponible');
+   const results=await r.json();
+   const exact=results.find(x=>{const name=(x.display_name||'').toLowerCase();const house=String(x.address?.house_number||'');return (house==='567'||name.includes('567'))&&(name.includes('falucho')||String(x.address?.road||'').toLowerCase().includes('falucho'));});
+   if(exact){candidate=[Number(exact.lat),Number(exact.lon)];pin(candidate[0],candidate[1]);status('Posible coincidencia: Falucho 567. Verificá el punto y pulsá Confirmar.');}
+   else{candidate=null;map.setView([-32.92533,-68.84428],13);status('No se verificó Falucho 567 con precisión. Tocá el lugar correcto en el mapa y confirmalo.');}
+  }catch(e){status('No se pudo buscar la dirección: '+e.message+'. Podés tocar el mapa para ubicarla.');}
+ }
+ async function open(){ $('tvVillaOverlay').classList.add('tv-show');try{if(typeof loadLeaflet==='function')await loadLeaflet();else if(!window.L)throw Error('Leaflet no disponible');if(!map){map=L.map('tvVillaMap',{zoomControl:true}).setView([-32.92533,-68.84428],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);map.on('click',e=>{candidate=[e.latlng.lat,e.latlng.lng];status('Punto seleccionado. Pulsá Confirmar punto del mapa.');});const saved=JSON.parse(localStorage.getItem('territoriaVillaPositionGodoyCruzV2')||'null');if(Array.isArray(saved)&&saved.length===2&&saved.every(Number.isFinite))pin(saved[0],saved[1],true);else await locateAddress();}setTimeout(()=>map.invalidateSize(),150);}catch(e){status('No se pudo cargar el mapa: '+e.message);}}
+ $('tvVillaLaunch').addEventListener('click',e=>{e.stopPropagation();open();});$('tvVillaCard').addEventListener('click',details);$('tvVillaCard').addEventListener('keydown',e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();details();}});$('tvVillaClose').addEventListener('click',()=>{$('tvVillaOverlay').classList.remove('tv-show');$('tvVillaDetails').classList.remove('tv-show');$('tvVillaFrame').src='about:blank';});$('tvVillaDetailsClose').addEventListener('click',()=>{$('tvVillaDetails').classList.remove('tv-show');$('tvVillaFrame').src='about:blank';});$('tvVillaAddress').addEventListener('click',locateAddress);$('tvVillaFix').addEventListener('click',()=>{if(!candidate){status('Primero buscá la dirección o tocá el punto correcto en el mapa.');return;}pin(candidate[0],candidate[1],true);localStorage.setItem('territoriaVillaPositionGodoyCruzV2',JSON.stringify(candidate));});
 })();
 </script>
 <!-- FIN MODULO VILLAMARINI -->
