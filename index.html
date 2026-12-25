@@ -4,6 +4,7 @@
 
 
 
+
 <html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#07111f" name="theme-color"/><title>Territoria</title><style>
 *{box-sizing:border-box}:root{--bg:#07111f;--p:#101d31;--i:#17263d;--b:#293b55;--t:#e7edf6;--m:#9baac0;--a:#38bdf8;--g:#22c55e;--y:#facc15;--o:#f97316;--r:#ef4444}html{color-scheme:dark}body{margin:0;min-height:100dvh;padding:calc(10px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px));background:var(--bg);color:var(--t);font:13px system-ui,Segoe UI,Arial}.app{max-width:1750px;margin:auto}.card{margin-bottom:10px;padding:14px;border:1px solid var(--b);border-radius:14px;background:var(--p)}h1,h2,h3,p{margin-top:0}.head{background:linear-gradient(135deg,#102b49,#153f68)}.flex{display:flex;align-items:center;justify-content:space-between;gap:10px}.online,.badge{padding:5px 9px;border:1px solid #15803d;border-radius:20px;background:#064e3b;color:#86efac;font-size:9px;font-weight:800}.muted{color:var(--m);font-size:10px}.status{display:grid;grid-template-columns:1.4fr .7fr .7fr;gap:9px}.alert{border-left:5px solid var(--g)}.yellow{border-left-color:var(--y)}.orange{border-left-color:var(--o)}.red{border-left-color:var(--r)}.big{font-size:21px;font-weight:900}.indicators{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.indicator{padding:11px;border:1px solid var(--b);border-radius:11px;background:var(--p)}.indicator span{display:block;color:var(--m);font-size:10px}.indicator strong{display:block;margin-top:5px;color:var(--a);font-size:20px}.analysis{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.indices-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{margin-bottom:14px}.metric-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:12px}.bar{height:9px;overflow:hidden;border-radius:20px;background:#29384d}.fill{height:100%;width:0;border-radius:20px}.rain-fill{background:#0ea5e9}.storm-fill{background:#f59e0b}.electric-fill{background:#ef4444}.hail-fill{background:linear-gradient(90deg,#22d3ee,#818cf8)}.mini-info-panel{padding:12px;border:1px solid var(--b);border-radius:11px;background:#0c1728}.solar-time{display:flex;justify-content:space-between;gap:8px;margin:7px 0;padding:7px 8px;border-radius:8px;background:var(--i);font-size:10px}.two-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.data-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--b);font-size:12px}.hail-status{margin-bottom:10px;padding:11px;border:1px solid #3e46aa;border-radius:10px;background:#1e2c67;color:#dbeafe;font-size:12px;line-height:1.5}.warning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.warning-card{border-left:5px solid #22c55e}.warning-card.yellow{border-left-color:#facc15}.warning-card.orange{border-left-color:#f97316}.warning-card.red{border-left-color:#ef4444}.chip{padding:8px;border:1px solid var(--b);border-radius:8px;background:var(--i)}.chip span{display:block;color:var(--m);font-size:8px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chart{min-height:280px;padding:10px;border:1px solid var(--b);border-radius:10px;background:#0c1728;overflow:auto}.chart svg{width:100%;min-width:620px;height:245px}.radar{display:grid;grid-template-columns:2fr .7fr;gap:10px}.controls{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}button,select,input,textarea{padding:9px;border:1px solid #3b82f6;border-radius:8px;background:#172554;color:#fff}button{cursor:pointer}.active{border-color:#22c55e!important;background:#14532d!important;box-shadow:0 0 0 1px #22c55e55}.green{border-color:#16a34a;background:#14532d}.danger{border-color:#dc2626;background:#7f1d1d}#radarMap{height:470px;border:1px solid var(--b);border-radius:11px;background:#0f172a}#lotMap,#treeMap{width:100%;height:100%;min-height:0;border:1px solid var(--b);border-radius:11px;background:#0f172a}.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--b);font-size:11px}.row span{color:var(--m)}.sismos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{max-height:240px;overflow:auto}.item{margin-bottom:5px;padding:8px;border:1px solid var(--b);border-radius:8px;background:#152238}.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tool{display:flex;align-items:center;justify-content:space-between;gap:12px;border-left:4px solid var(--g)}.modal{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top,0px)) 8px calc(10px + env(safe-area-inset-bottom,0px));background:#020617dd}.box{width:min(1450px,98vw);height:min(900px,94vh);display:flex;flex-direction:column;overflow:hidden;border:1px solid #2563eb;border-radius:14px;background:#0b1728}.modalHead{padding:10px 12px;border-bottom:1px solid var(--b)}.modalBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.75fr);grid-template-rows:minmax(0,1fr);gap:9px;padding:9px;overflow:hidden}.modalBody>#lotMap,.modalBody>#treeMap{min-height:0;align-self:stretch}.side{min-height:0;height:100%;padding:10px;border:1px solid var(--b);border-radius:10px;background:var(--p);overflow:auto}.form{display:grid;grid-template-columns:1fr 1fr;gap:7px}.form label{display:grid;gap:4px;color:var(--m);font-size:9px}.form input,.form select,.form textarea{width:100%;background:#0c1728;border-color:var(--b)}.wide{grid-column:1/-1}.form textarea{min-height:70px}.gpsdot{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid white;box-shadow:0 0 12px #3b82f6}.lot-search{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;gap:7px;padding:8px}.lot-search input{width:100%;background:#0c1728;border-color:var(--b)}@media(max-width:650px){.lot-search{grid-template-columns:1fr 1fr}.lot-search input{grid-column:1/-1}}.footer{text-align:center;color:#526178;padding:10px;font-size:9px}@media(max-width:900px){.status,.charts,.radar,.sismos,.tools,.modalBody,.indices-layout,.two-columns,.warning-grid{grid-template-columns:1fr}.indicators{grid-template-columns:repeat(2,1fr)}.analysis{grid-template-columns:repeat(2,1fr)}.tool{align-items:flex-start;flex-direction:column}.tool button{width:100%}#radarMap{height:390px}#lotMap,#treeMap{height:430px;min-height:430px}.modalBody{grid-template-rows:auto;overflow:auto}.side{height:auto;min-height:220px}.box{height:96vh}}@media(max-width:420px){.indicators{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.wide{grid-column:auto}}
 
@@ -3080,7 +3081,14 @@ window.openTerritoriaHeatZoom=async function(lat0, lon0, info={}){
 #territoriaClimateStatsModal .ts-card strong{display:block;font-size:24px;margin:7px 0;color:#eaf9ff}
 #territoriaClimateStatsModal .ts-card small{color:#b6d1e5}
 #territoriaClimateStatsModal .ts-lists{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-#territoriaClimateStatsModal ol{padding-left:26px;line-height:1.8}
+#territoriaClimateStatsModal ol{list-style:none;counter-reset:clima;padding:0;margin:10px 0;display:grid;gap:5px}
+#territoriaClimateStatsModal ol li{counter-increment:clima;display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:8px;background:#0a2139;border:1px solid #294c68;border-radius:8px;padding:8px 10px;font-size:13px}
+#territoriaClimateStatsModal ol li::before{content:counter(clima,decimal-leading-zero);color:#78c9f6;font-weight:800}
+#territoriaClimateStatsModal ol li b{color:#fff;font-size:15px}
+#territoriaClimateStatsModal .ts-record{grid-column:span 3;background:linear-gradient(100deg,#173a58,#102a43);border-color:#42a7df}
+#territoriaClimateStatsModal .ts-record strong{font-size:30px}
+#territoriaClimateStatsModal .ts-record small{font-size:13px;color:#f6d89c}
+#territoriaClimateStatsModal .ts-period{margin-top:14px;font-weight:800;color:#bde8ff}
 #territoriaClimateStatsModal .ts-note{font-size:12px;color:#b9d3e8;line-height:1.5}
 @media(max-width:650px){#territoriaClimateStatsModal{padding:5px}#territoriaClimateStatsModal .ts-box{padding:12px;max-height:98dvh}#territoriaClimateStatsModal .ts-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#territoriaClimateStatsModal .ts-lists{grid-template-columns:1fr}.territoria-clima-trigger{font-size:11px;padding:7px}}
 </style>
@@ -3088,7 +3096,7 @@ window.openTerritoriaHeatZoom=async function(lat0, lon0, info={}){
 <div class="ts-box"><div class="ts-head"><div><h2 style="margin:0">📊 TERRITORIA · Estadísticas climáticas</h2><small>Máximas, mínimas y días extremos por ubicación</small></div><button type="button" id="territoriaClimateStatsClose">✕ Cerrar</button></div>
 <div class="ts-controls"><label for="territoriaClimateStatsYear">Período:</label><select id="territoriaClimateStatsYear"><option value="all">Últimos 30 años</option></select><button type="button" id="territoriaClimateStatsReload">↻ Actualizar ubicación</button></div>
 <div id="territoriaClimateStatsStatus" class="ts-note" aria-live="polite">Abrí el panel para consultar datos históricos.</div>
-<div class="ts-cards" id="territoriaClimateStatsCards"></div>
+<div class="ts-cards" id="territoriaClimateStatsRecords"></div><div class="ts-period" id="territoriaClimateStatsPeriod">Resumen del período</div><div class="ts-cards" id="territoriaClimateStatsCards"></div>
 <div class="ts-lists"><section class="ts-card"><h3>🔥 Los 10 días más calurosos</h3><ol id="territoriaClimateStatsHot"></ol></section><section class="ts-card"><h3>❄️ Los 10 días más fríos</h3><ol id="territoriaClimateStatsCold"></ol></section></div>
 <p class="ts-note">Fuente: archivo histórico de Open-Meteo (datos meteorológicos de reanálisis/modelados, no récords oficiales de una estación). Se muestran únicamente días con datos válidos. Los extremos diarios son máxima y mínima del aire a 2 m; no confundir con temperatura media diaria.</p>
 </div></div>
@@ -3097,31 +3105,41 @@ window.openTerritoriaHeatZoom=async function(lat0, lon0, info={}){
  const root=document.getElementById('territoriaClimateStatsModal');
  const open=document.getElementById('territoriaClimateStatsOpen'),close=document.getElementById('territoriaClimateStatsClose');
  const status=document.getElementById('territoriaClimateStatsStatus'),cards=document.getElementById('territoriaClimateStatsCards'),year=document.getElementById('territoriaClimateStatsYear');
+ const recordsBox=document.getElementById('territoriaClimateStatsRecords'),period=document.getElementById('territoriaClimateStatsPeriod');
  const hot=document.getElementById('territoriaClimateStatsHot'),cold=document.getElementById('territoriaClimateStatsCold');
  if(!root||!open)return;
  let records=[],loadedKey='',request=0;
  const dateLabel=s=>{const d=new Date(s+'T12:00:00');return Number.isFinite(d.getTime())?d.toLocaleDateString('es-AR'):s};
  const fmt=n=>Number.isFinite(n)?n.toFixed(1)+' °C':'S/D';
- const tile=(label,value,detail)=>{const el=document.createElement('div');el.className='ts-card';const a=document.createElement('span');a.textContent=label;const b=document.createElement('strong');b.textContent=value;const c=document.createElement('small');c.textContent=detail;el.append(a,b,c);cards.appendChild(el)};
+ const tile=(label,value,detail,target=cards)=>{const el=document.createElement('div');el.className='ts-card'+(target===recordsBox?' ts-record':'');const a=document.createElement('span');a.textContent=label;const b=document.createElement('strong');b.textContent=value;const c=document.createElement('small');c.textContent=detail;el.append(a,b,c);target.appendChild(el)};
  function render(){
   const data=year.value==='all'?records:records.filter(x=>x.date.startsWith(year.value+'-'));
-  cards.replaceChildren();hot.replaceChildren();cold.replaceChildren();
-  if(!data.length){status.textContent='No hay datos válidos para este período.';return}
+  cards.replaceChildren();recordsBox.replaceChildren();hot.replaceChildren();cold.replaceChildren();
+  if(!records.length){status.textContent='No hay datos históricos válidos.';return}
+  const fullMax=[...records].sort((a,b)=>b.max-a.max)[0],fullMin=[...records].sort((a,b)=>a.min-b.min)[0];
+  tile('🏆 DÍA MÁS CALUROSO · ÚLTIMOS 30 AÑOS',fmt(fullMax.max),dateLabel(fullMax.date),recordsBox);
+  tile('🏆 DÍA MÁS FRÍO · ÚLTIMOS 30 AÑOS',fmt(fullMin.min),dateLabel(fullMin.date),recordsBox);
+  if(!data.length){period.textContent='Sin datos válidos para '+year.value;return}
+  period.textContent=year.value==='all'?'Resumen de los últimos 30 años':'Resumen del año '+year.value+' (los récords superiores siguen siendo de 30 años)';
   const maxima=[...data].sort((a,b)=>b.max-a.max),minima=[...data].sort((a,b)=>a.min-b.min);
   const avg=data.reduce((v,x)=>v+(x.max+x.min)/2,0)/data.length;
-  tile('🔥 Máxima absoluta',fmt(maxima[0].max),dateLabel(maxima[0].date));
-  tile('❄️ Mínima absoluta',fmt(minima[0].min),dateLabel(minima[0].date));
+  tile('🔥 Máxima del período',fmt(maxima[0].max),dateLabel(maxima[0].date));
+  tile('❄️ Mínima del período',fmt(minima[0].min),dateLabel(minima[0].date));
   tile('🌡️ Media de extremos diarios',fmt(avg),data.length+' días con datos');
   tile('☀️ Días con máxima ≥ 35 °C',String(data.filter(x=>x.max>=35).length),'Días de calor intenso');
   tile('🧊 Días con mínima ≤ 0 °C',String(data.filter(x=>x.min<=0).length),'Días con helada térmica');
-  tile('🌙 Noches cálidas ≥ 20 °C',String(data.filter(x=>x.min>=20).length),'Según mínima diaria');
-  for(const [list,arr,key] of [[hot,maxima,'max'],[cold,minima,'min']])for(const item of arr.slice(0,10)){const li=document.createElement('li');li.textContent=dateLabel(item.date)+' · '+fmt(item[key]);list.appendChild(li)}
+  tile('🌙 Días con mínima ≥ 20 °C',String(data.filter(x=>x.min>=20).length),'Mínimas cálidas');
+  for(const [list,arr,key] of [[hot,maxima,'max'],[cold,minima,'min']])for(const item of arr.slice(0,10)){
+   const li=document.createElement('li'),date=document.createElement('span'),value=document.createElement('b');
+   date.textContent=dateLabel(item.date);value.textContent=fmt(item[key]);li.append(date,value);list.appendChild(li);
+  }
  }
+
  async function load(force=false){
   const la=Number(typeof lat!=='undefined'?lat:-32.89),lo=Number(typeof lon!=='undefined'?lon:-68.84);
   if(!Number.isFinite(la)||!Number.isFinite(lo)){status.textContent='Ubicación GPS no disponible.';return}
   const key=la.toFixed(3)+','+lo.toFixed(3);if(!force&&key===loadedKey&&records.length){render();return}
-  const id=++request;status.textContent='Consultando archivo histórico para '+key+'…';cards.replaceChildren();hot.replaceChildren();cold.replaceChildren();
+  const id=++request;status.textContent='Consultando archivo histórico para '+key+'…';cards.replaceChildren();recordsBox.replaceChildren();hot.replaceChildren();cold.replaceChildren();
   const now=new Date(),end=new Date(now);end.setUTCDate(end.getUTCDate()-7);
   const start=new Date(end);start.setUTCFullYear(start.getUTCFullYear()-30);
   const iso=d=>d.toISOString().slice(0,10);
@@ -3136,7 +3154,7 @@ window.openTerritoriaHeatZoom=async function(lat0, lon0, info={}){
    status.textContent='📍 '+key+' · '+records.length+' días válidos · '+(records[0]?.date||'')+' a '+(records.at(-1)?.date||'')+' · Datos históricos modelados';render();
   }catch(e){if(id===request)status.textContent='No se pudo consultar el historial: '+e.message+'. Intentá nuevamente.'}
  }
- open.addEventListener('click',()=>{root.classList.add('open');load()});close.addEventListener('click',()=>root.classList.remove('open'));
+ open.addEventListener('click',()=>{root.classList.add('open');year.value='all';load()});close.addEventListener('click',()=>root.classList.remove('open'));
  root.addEventListener('click',e=>{if(e.target===root)root.classList.remove('open')});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open'))root.classList.remove('open')});
  document.getElementById('territoriaClimateStatsReload').addEventListener('click',()=>load(true));year.addEventListener('change',render);
